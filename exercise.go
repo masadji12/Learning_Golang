@@ -1,77 +1,98 @@
+// RightTriangle
+// InvertedRightTriangle
+// Triangle
+// InvertedTriangle
+
 package main
 
-import (
-	"fmt"
-	"sync"
-	"time"
-)
+import "fmt"
 
-func processProduct(wg *sync.WaitGroup, ch chan string) {
-	// Done mengurangi counter WaitGroup sebanyak 1
-	// Defer memastikan Done() dipanggil saat fungsi selesai
-	defer wg.Done()
-
-	fmt.Println("Product processing started")
-
-	time.Sleep(1 * time.Second)
-
-	ch <- "Product processing completed"
+func RightTriangle(n int) {
+	for i := 1; i <= n; i++ {
+		for j := 1; j <= i; j++ {
+			fmt.Print("*")
+		}
+		fmt.Println()
+	}
 }
 
-func processOrder(wg *sync.WaitGroup, ch chan string) {
-	// Done untuk mengurangi counter WaitGroup sebanyak 1
-	// Defer untuk memastikan Done() dipanggil saat fungsi selesai
-	defer wg.Done()
-
-	fmt.Println("Order processing started")
-
-	// Menghentikan sementara goroutine selama 1 detik
-	time.Sleep(1 * time.Second)
-
-	// Mengirim pensan ke channel
-	ch <- "Order processing completed"
+func InvertedRightTriangle(n int) {
+	for i := n; i >= 1; i-- {
+		for j := 1; j <= i; j++ {
+			fmt.Print("*")
+		}
+		fmt.Println()
+	}
 }
 
-func processStock(wg *sync.WaitGroup, ch chan string) {
-	// Done untuk mengurangi counter WaitGroup sebanyak 1
-	// Defer untuk memastikan Done() dipanggil saat fungsi selesai
-	defer wg.Done()
-
-	fmt.Println("Stock processing started")
-
-	// Menghentikan sementara goroutine selama 1 detika
-	time.Sleep(1 * time.Second)
-
-	// Mengirin pesan ke channel
-	ch <- "Stock processing completed"
+func LeftTriangle(n int) {
+	for i := 1; i <= n; i++ {
+		for j := 1; j <= n-i; j++ {
+			fmt.Print(" ")
+		}
+		for k := 1; k <= i; k++ {
+			fmt.Print("*")
+		}
+		fmt.Println()
+	}
 }
+
+func InvertedLeftTriangle(n int) {
+	for i := n; i >= 1; i-- {
+		for j := 1; j <= n-i; j++ {
+			fmt.Print(" ")
+		}
+		for k := 1; k <= i; k++ {
+			fmt.Print("*")
+		}
+		fmt.Println()
+	}
+}
+
+func Triangle(n int) {
+	for i := 1; i <= n; i++ {
+		for j := 1; j <= n-i; j++ {
+			fmt.Print(" ")
+		}
+		for k := 1; k <= (2 * i - 1); k++ {
+			fmt.Print("*")
+		}
+		fmt.Println()
+	}
+}
+
+func InvertedTriangle(n int) {
+	for i := n; i >= 1; i-- {
+		for j := 1; j <= n-i; j++ {
+			fmt.Print(" ")
+		}
+		for k := 1; k <= (2 * i - 1); k++ {
+			fmt.Print("*")
+		}
+		fmt.Println()
+	}
+}
+
+func Diamond
 
 func main() {
-	// Membuat WaitGroup untuk mengatur goroutine
-	var wg sync.WaitGroup
+	n := 5
+	
+	fmt.Println("Right Triangle:")
+	RightTriangle(n)
 
-	// Membuat buffered channel dengan 3 kapasitas
-	// Channel ini dapat menampung maksimal 3 pesan sebelum dibaca
-	ch := make(chan string, 3)
+	fmt.Println("\nInverted Right Triangle:")
+	InvertedRightTriangle(n)
 
-	// Mendaftarkan ketiga pekerjaan ke WaitGroup
-	wg.Add(3)
+	fmt.Println("\nLeft Triangle:")
+	LeftTriangle(n)
 
-	// Menjalankan ketiga fungsi secara bersamaan menggunakan goroutine
-	go processProduct(&wg, ch)
-	go processOrder(&wg, ch)
-	go processStock(&wg, ch)
+	fmt.Println("\nInverted Left Triangle:")
+	InvertedLeftTriangle(n)
 
-	// Menunggu sampa goroutine selesai semua
-	wg.Wait()
+	fmt.Println("\nTriangle:")
+	Triangle(n)
 
-	// Menandakan bahwa tidak ada lagi data yang akan dikirim kechannel
-	close(ch)
-
-	// range membaca setiap pesan dari channel sampai ditutup
-	for message := range ch {
-		fmt.Println(message)
-	}
-
-	fmt.Println("All backend tasks completed")
+	fmt.Println("\nInverted Triangle:")
+	InvertedTriangle(n)
 }

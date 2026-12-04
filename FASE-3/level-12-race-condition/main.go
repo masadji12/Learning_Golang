@@ -35,3 +35,5 @@ func main() {
 
 	fmt.Println("Final Stock:", stock)
 }
+
+// go run -race 
