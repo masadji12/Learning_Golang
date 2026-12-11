@@ -73,8 +73,6 @@ func InvertedTriangle(n int) {
 	}
 }
 
-func Diamond
-
 func main() {
 	n := 5
 	

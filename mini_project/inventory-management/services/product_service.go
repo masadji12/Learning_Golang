@@ -25,7 +25,7 @@ func (s *ProductService) GetAll() []models.Product {
 	return s.repository.FindAll()
 }
 
-// GetByID mengambil semua produk
+// GetByID mengambil produk sesuai id
 func (s *ProductService) GetByID(id int) (*models.Product, error) {
 	if id <= 0 {
 		return nil, errors.New("Invalid product ID")

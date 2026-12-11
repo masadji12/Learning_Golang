@@ -29,9 +29,7 @@ func (r *ProductRepository) FindAll() []models.Product {
 func (r *ProductRepository) FindByID(id int) (*models.Product, error) {
 	for i := range r.products {
 		if r.products[i].ID == id {
-			if r.products[i].ID == id {
-				return &r.products[i], nil
-			}
+			return &r.products[i], nil
 		}
 	}
 
